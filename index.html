@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТОиР — Мониторинг и учёт технического обслуживания</title>
+  <style>
+    :root {
+      --border: #d0d0d0;
+      --text: #222;
+      --muted: #777;
+      --bg: #fafafa;
+      --accent: #2b5f8a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 600;
+    }
+
+    header .user {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    nav {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      display: block;
+      padding: 10px 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      border-bottom: 2px solid transparent;
+    }
+
+    nav a:hover {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    nav a.active {
+      border-bottom-color: var(--accent);
+      font-weight: 600;
+    }
+
+    main {
+      padding: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 15px;
+      margin: 0 0 12px;
+      font-weight: 600;
+    }
+
+    section { margin-bottom: 28px; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .kpi {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .kpi .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi .value {
+      font-size: 22px;
+      font-weight: 600;
+    }
+
+    .kpi .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 800px) {
+      .columns { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 10px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: #f4f4f4;
+    }
+
+    .tag.critical { color: #a11; border-color: #e3b5b5; background: #fdf1f1; }
+    .tag.warn     { color: #8a5a00; border-color: #e8d2a8; background: #fdf8ec; }
+
+    .quick-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .quick-links a {
+      display: block;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .quick-links a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .quick-links .desc {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 4px;
+    }
+
+    .chart-placeholder {
+      height: 140px;
+      border: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12px;
+      background: #fcfcfc;
+    }
+
+    footer {
+      padding: 16px 24px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Система мониторинга и учёта ТОиР</h1>
+    <div class="user">Инженер по ТОиР — Иванов И.И. · <a href="#">Выход</a></div>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#" class="active">Дашборд</a></li>
+      <li><a href="#">Оборудование</a></li>
+      <li><a href="#">Графики ТО</a></li>
+      <li><a href="#">Заявки на ремонт</a></li>
+      <li><a href="#">История работ</a></li>
+      <li><a href="#">Запчасти</a></li>
+      <li><a href="#">Аналитика простоев</a></li>
+      <li><a href="#">Отчёты</a></li>
+      <li><a href="#">Администрирование</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <section>
+      <h2>Ключевые показатели</h2>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="label">Выполнение графика ТО</div>
+          <div class="value">93%</div>
+          <div class="hint">цель — не менее 95%</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Открытые заявки</div>
+          <div class="value">17</div>
+          <div class="hint">из них 4 аварийные</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Среднее время простоя</div>
+          <div class="value">3,4 ч</div>
+          <div class="hint">за текущий месяц</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Затраты за период</div>
+          <div class="value">412 000 ₽</div>
+          <div class="hint">ТОиР + запчасти</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="columns">
+
+        <div class="panel">
+          <h2>Критические события</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Оборудование</th>
+                <th>Событие</th>
+                <th>Срок</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Пресс П-204</td>
+                <td>Просрочено ТО</td>
+                <td>−2 дня</td>
+                <td><span class="tag critical">Просрочено</span></td>
+              </tr>
+              <tr>
+                <td>Станок С-117</td>
+                <td>Аварийная заявка</td>
+                <td>сегодня</td>
+                <td><span class="tag critical">Авария</span></td>
+              </tr>
+              <tr>
+                <td>Компрессор К-03</td>
+                <td>Плановое ТО</td>
+                <td>через 3 дня</td>
+                <td><span class="tag warn">Скоро</span></td>
+              </tr>
+              <tr>
+                <td>Конвейер Л-11</td>
+                <td>Низкий остаток запчасти</td>
+                <td>—</td>
+                <td><span class="tag warn">Склад</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h2>Динамика простоев</h2>
+          <div class="chart-placeholder">Место для графика простоев</div>
+          <h2 style="margin-top:16px;">Загрузка ремонтных бригад</h2>
+          <div class="chart-placeholder">Место для диаграммы загрузки</div>
+        </div>
+
+      </div>
+    </section>
+
+    <section>
+      <h2>Быстрый переход</h2>
+      <div class="quick-links">
+        <a href="#">Оборудование<span class="desc">Реестр и карточки единиц</span></a>
+        <a href="#">Графики ТО<span class="desc">Планы ППР и задачи</span></a>
+        <a href="#">Заявки на ремонт<span class="desc">Приём и обработка</span></a>
+        <a href="#">История работ<span class="desc">Журнал обслуживания</span></a>
+        <a href="#">Запчасти<span class="desc">Склад и остатки</span></a>
+        <a href="#">Аналитика простоев<span class="desc">MTBF, MTTR, OEE</span></a>
+        <a href="#">Отчёты<span class="desc">Стандартные и кастомные</span></a>
+        <a href="#">Администрирование<span class="desc">Пользователи и справочники</span></a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2025 Система мониторинга и учёта ТОиР
+  </footer>
+
+</body>
+</html>
